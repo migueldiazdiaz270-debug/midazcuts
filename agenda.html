@@ -35,7 +35,7 @@ const $=s=>document.querySelector(s),dlg=$("#dlg");
 const st={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let key=location.hash.slice(1);if(/^[0-9a-f]{32}$/.test(key))st.set("agenda",key);else key=st.get("agenda")||"";
 let view=0,find="";const CL=()=>D.clients||{},fp=p=>`(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`,fd=t=>new Date(t).toLocaleDateString("es-US",{timeZone:"America/New_York",day:"numeric",month:"short"});
-let D=null,day=null,todoOpen=false,bad="";
+let D=null,day=null,todoOpen=true,bad="";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dt=k=>new Date(k+"T12:00:00Z"),plus=(k,n)=>{const d=dt(k);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const fmt=(k,o)=>{const s=dt(k).toLocaleDateString("es-US",{timeZone:"UTC",...o});return s[0].toUpperCase()+s.slice(1)};
@@ -48,7 +48,8 @@ const sms=(p,m)=>`sms:+1${p}?&body=${encodeURIComponent(m)}`,web=()=>location.hr
 const msgRem=(a,when)=>a.l==="es"?`Hola ${a.n}, te recuerdo tu cita ${when==="m"?"mañana":"hoy"} a las ${tm(a.t)} en MIDAZ Cuts, ${ADDR}. Si no puedes venir, avísame.`:`Hi ${a.n}, reminder: your appointment is ${when==="m"?"tomorrow":"today"} at ${tm(a.t)} at MIDAZ Cuts, ${ADDR}. Let me know if you can't make it.`;
 const msgDay=(a,k)=>a.l==="es"?`Hola ${a.n}, te recuerdo tu cita el ${dt(k).toLocaleDateString("es-US",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"})} a las ${tm(a.t)} en MIDAZ Cuts, ${ADDR}.`:`Hi ${a.n}, reminder: your appointment is ${dt(k).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"})} at ${tm(a.t)} at MIDAZ Cuts, ${ADDR}.`;
 const msgBack=a=>a.l==="es"?`Hola ${a.n}, ¿listo para tu próximo corte? Reserva aquí: ${web()}`:`Hi ${a.n}, ready for your next cut? Book here: ${web()}`;
-function todos(){const out=[],tom=plus(D.today,1);real(tom).forEach(a=>{if(a.p&&!a.rem)out.push([a,tom,"rem","Recordar la cita de mañana",msgRem(a,"m")])});
+const msgThx=(a,k)=>`Hi ${a.n}, thanks for booking your appointment with MIDAZ Cuts! See you on ${dt(k).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"})} at ${tm(a.t)}.`;
+function todos(){const out=[],tom=plus(D.today,1);Object.keys(D.days).sort().forEach(k=>real(k).forEach(a=>{if(a.p&&!a.cf&&(k>D.today||k===D.today&&a.t>toMin(D.now)))out.push([a,k,"cf","Gracias por reservar",msgThx(a,k)])}));real(tom).forEach(a=>{if(a.p&&a.cf&&!a.rem)out.push([a,tom,"rem","Recordar la cita de mañana",msgRem(a,"m")])});
   for(let i=21;i<=35;i++){const k=plus(D.today,-i);real(k).forEach(a=>{if(!a.p||!a.pr||a.vu)return;const back=Object.keys(D.days).some(x=>x>k&&real(x).some(y=>y.p===a.p));if(!back)out.push([a,k,"vu","Invitar a volver",msgBack(a)])})}return out}
 function draw(){const app=$("#app");
   if(!API||!key||bad==="key"){app.className="msg";app.innerHTML=`<img class="lg" src="img/logo.jpg" alt="MIDAZ Cuts">`+(!API?"<p>La agenda todavía no está conectada.</p>":`<form><label>Tu clave<input id="kk" type="password" autocomplete="current-password"></label><button class="btn">Entrar</button>${bad==="key"?`<p class="err" role="alert">Esa clave no es correcta.</p>`:""}</form>`);const f=app.querySelector("form");if(f)f.onsubmit=e=>{e.preventDefault();key=$("#kk").value.trim();st.set("agenda",key);load()};return}

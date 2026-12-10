@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIDAZ Cuts | Book your cut in Cornelius, NC</title>
+<meta name="description" content="Book your haircut with MIDAZ Cuts in Cornelius, NC. New clients: first haircut free.">
+<meta name="theme-color" content="#0b0c0d"><meta property="og:title" content="MIDAZ Cuts | Book your cut"><meta property="og:image" content="img/corte-3.jpg">
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="MIDAZ Cuts">
+<style>
+:root{--bg:#0b0c0d;--card:#16181a;--line:#2b2e31;--tx:#f3f4f5;--mut:#a3a8ad;--hi:#e9eaec;--ok:#7fd6a2;--err:#ff9d93}
+*{box-sizing:border-box;margin:0}html{background:var(--bg)}
+body{font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);max-width:560px;margin:auto;padding:0 18px calc(32px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-align:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}a{color:inherit}[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.top button{padding:10px 12px;margin:0 -12px;color:var(--mut);min-height:44px}
+.hero{text-align:center;padding:4px 0 22px}.hero img{width:min(290px,78vw);height:auto;display:block;margin:0 auto 10px;border-radius:50%}
+h1{font-size:30px;letter-spacing:.14em;font-weight:700}h2{font-size:25px;line-height:1.2;margin:6px 0 16px}
+.hero p,.mut{color:var(--mut);font-size:15px}
+.svc{display:flex;width:100%;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;min-height:72px}
+.svc:hover{border-color:#6f7478}.svc span{flex:1}.svc b{display:block}.svc small{color:var(--mut);font-size:15px}.svc em{font-style:normal;font-weight:700;font-size:19px}
+.svc.free{background:linear-gradient(120deg,#a5a8ab,#f4f4f5 45%,#b9bbbe);color:#0b0c0d;border:0}.svc.free small{color:#26292b}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0}.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.info{border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--mut)}.info b{color:var(--tx)}.info table{width:100%;margin:10px 0;border-collapse:collapse}.info td{padding:3px 0}.info td+td{text-align:right;font-variant-numeric:tabular-nums}.info a{display:inline-block;padding:8px 0}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 18px;padding:4px 18px 10px;scrollbar-width:thin;scrollbar-color:#3a3e42 transparent}
+.day{flex:0 0 66px;text-align:center;padding:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);line-height:1.25;font-size:14px;color:var(--mut)}
+.day b{display:block;font-size:22px;color:var(--tx)}.day[disabled]{opacity:.35;cursor:default}.day[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#33373a}.day[aria-pressed=true] b{color:#000}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 20px}.times button{min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center;font-weight:600;font-variant-numeric:tabular-nums}.times button:hover{background:var(--hi);color:#000}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px}.sum b{font-size:19px;display:block}.sum div{color:var(--mut)}
+label{display:block;font-weight:600;margin-bottom:16px}label input{display:block;width:100%;margin-top:6px;padding:14px;min-height:54px;border-radius:12px;border:1px solid #5b6166;background:#101213;font-weight:400}
+.chk{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}.chk input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:#e9eaec}
+.hp{position:absolute;left:-9999px}
+.cta{display:block;width:100%;min-height:56px;border-radius:14px;background:var(--hi);color:#000;text-align:center;font-weight:700;font-size:18px;text-decoration:none;padding:15px;margin-bottom:10px}.cta[disabled]{opacity:.55;cursor:default}.cta.alt{background:none;color:var(--tx);border:1px solid #4b5055}
+.err{color:var(--err);margin:0 0 14px}.ok{color:var(--ok)}.load{padding:30px 0;color:var(--mut)}
+.mine{border-color:var(--ok)}
+</style></head><body>
+<header class="top"><button id="back" hidden></button><span></span><button id="lang"></button></header>
+<main id="app"></main>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwxqDEf52qCL6OW8OlUaruvbXX-IGfVY_-egXDRobV78SgH-3_PK29p0IbTChViN0067Q/exec";
+const ADDRESS = "19507 W Catawba Ave, Suite C, Cornelius, NC 28031", IG = "https://www.instagram.com/midazbarber/";
+const SVC = [["free",0,30],["cut",40,30],["fade",40,30],["combo",50,45],["kid",30,30],["beard",30,30],["head",35,30]];
+const T = {
+ en:{lang:"Español",back:"‹ Back",tag:"Precision. Style. Identity.",pick:"What are you getting?",min:"min",freeP:"FREE",day:"Pick a day and time",load:"Finding open times…",am:"Morning",pm:"Afternoon",ev:"Evening",none:"No open times right now.",who:"Who's it for?",name:"Your name",phone:"Phone number",promo:"Remind me when it's time for my next cut",go:"Confirm appointment",going:"Booking…",done:"You're booked!",gcal:"Add to Google Calendar",ics:"Add to iPhone calendar",cancel:"Cancel appointment",sure:"Tap again to cancel it",canceled:"Appointment canceled.",again:"Book another time",yours:"Your appointment",find:"Where & when",map:"Open in Maps",msg:"Message on Instagram",home:"Back to home",retry:"Try again",
+  s:{free:["First haircut free","New clients only"],cut:["Haircut"],fade:["Skin fade"],combo:["Haircut & beard"],kid:["Kid's haircut"],beard:["Beard shaping"],head:["Head shave"]},
+  e:{taken:"Someone just took that time. Pick another one.",notnew:"The free cut is for new clients, and this number has already booked. Please pick another service.",max:"This number already has 2 upcoming appointments.",name:"Please enter your name.",phone:"Please enter a 10-digit phone number.",past:"That appointment has already started.",busy:"We're getting a lot of bookings right now. Try again in a few minutes.",net:"We couldn't connect. Check your internet and try again, or message us on Instagram.",soon:"Online booking is almost ready. For now, message us on Instagram."}},
+ es:{lang:"English",back:"‹ Atrás",tag:"Precisión. Estilo. Identidad.",pick:"¿Qué te vas a hacer?",min:"min",freeP:"GRATIS",day:"Elige el día y la hora",load:"Buscando horas libres…",am:"Mañana",pm:"Tarde",ev:"Noche",none:"No hay horas libres por ahora.",who:"¿Para quién es?",name:"Tu nombre",phone:"Teléfono",promo:"Avísame cuando me toque el próximo corte",go:"Confirmar cita",going:"Reservando…",done:"¡Cita confirmada!",gcal:"Agregar a Google Calendar",ics:"Agregar al calendario del iPhone",cancel:"Cancelar cita",sure:"Toca otra vez para cancelarla",canceled:"Cita cancelada.",again:"Reservar otra hora",yours:"Tu cita",find:"Dónde y cuándo",map:"Abrir en Maps",msg:"Escribir por Instagram",home:"Volver al inicio",retry:"Intentar otra vez",
+  s:{free:["Primer corte gratis","Solo clientes nuevos"],cut:["Corte"],fade:["Skin fade"],combo:["Corte y barba"],kid:["Corte de niño"],beard:["Barba"],head:["Rapado"]},
+  e:{taken:"Alguien acaba de tomar esa hora. Elige otra.",notnew:"El corte gratis es para clientes nuevos y este número ya reservó. Elige otro servicio.",max:"Este número ya tiene 2 citas pendientes.",name:"Escribe tu nombre.",phone:"Escribe un teléfono de 10 números.",past:"Esa cita ya empezó.",busy:"Hay muchas reservas ahora mismo. Intenta en unos minutos.",net:"No pudimos conectar. Revisa tu internet e intenta otra vez, o escríbenos por Instagram.",soon:"Las reservas estarán listas pronto. Por ahora, escríbenos por Instagram."}}};
+const $=s=>document.querySelector(s), app=$("#app");
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+let L=store.get("lang")||(/^es/i.test(navigator.language)?"es":"en"), S={v:"home"}, me={name:"",phone:"",promo:false}, seq=0;
+const t=()=>T[L], loc=()=>L==="es"?"es-US":"en-US";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dt=d=>{const[a,b,c]=d.split("-");return new Date(a,b-1,c)};
+const fDay=d=>{const s=dt(d).toLocaleDateString(loc(),{weekday:"long",month:"long",day:"numeric"});return s[0].toUpperCase()+s.slice(1)};
+const fTime=x=>{const[h,m]=x.split(":");return(h%12||12)+":"+m+(h<12?" AM":" PM")};
+const svc=id=>SVC.find(x=>x[0]===id)||SVC[1], price=p=>p?"$"+p:t().freeP;
+const errMsg=c=>t().e[c]||t().e.net;
+async function call(o){ if(!API)throw"soon"; let r;
+  try{r=await(o.a==="slots"?fetch(API+"?a=slots&s="+o.s):fetch(API,{method:"POST",body:JSON.stringify(o)})).then(x=>x.json())}catch{throw"net"}
+  if(r.error)throw r.error; return r }
+function mine(){try{const m=JSON.parse(store.get("appt"));return m&&m.end>Date.now()?m:null}catch{return null}}
+function go(v,push=true){S={...S,...v};if(push)history.pushState(S,"");render();scrollTo(0,0);const h=app.querySelector("h2");if(h){h.tabIndex=-1;h.style.outline="none";h.focus({preventScroll:true})}}
+onpopstate=e=>{S=e.state||{v:"home"};if(S.v==="done")S={v:"home"};if(S.v==="time")S.days=null;render();scrollTo(0,0);if(S.v==="time")loadDays()};
+$("#back").onclick=()=>history.back();
+$("#lang").onclick=()=>{if($("#n")){me.name=$("#n").value;me.phone=$("#p").value;me.promo=$("#pr").checked}L=L==="en"?"es":"en";store.set("lang",L);render()};
+function sum(a){const[id,p,m]=svc(a.s);return`<div class="sum"><b>${t().s[id][0]} · ${price(p)}</b><div>${fDay(a.date)}, ${fTime(a.time)} · ${m} ${t().min}</div></div>`}
+function render(){const x=t();document.documentElement.lang=L;$("#lang").textContent=x.lang;$("#back").textContent=x.back;$("#back").hidden=S.v==="home"||S.v==="done";({home,time,form,done})[S.v](x)}
+function home(x){const m=mine(), dn=i=>new Date(2026,10,1+i).toLocaleDateString(loc(),{weekday:"short"});
+  app.innerHTML=`<div class="hero"><h1><img src="img/logo.jpg" width="600" height="600" alt="MIDAZ Cuts by Miguel Díaz"></h1><p>${x.tag}</p></div>
+  ${m?`<button class="svc mine" id="mine"><span><small>${x.yours}</small><b>${fDay(m.date)}, ${fTime(m.time)}</b></span><em>›</em></button>`:""}
+  <h2>${x.pick}</h2>${SVC.map(([id,p,mi])=>`<button class="svc ${id==="free"?"free":""}" data-s="${id}"><span><b>${x.s[id][0]}</b><small>${x.s[id][1]?x.s[id][1]+" · ":""}${mi} ${x.min}</small></span><em>${price(p)}</em></button>`).join("")}
+  <div class="pics">${[1,2,3,5].map(i=>`<img src="img/corte-${i}.jpg" alt="Haircut by MIDAZ Cuts" loading="lazy">`).join("")}</div>
+  <div class="info"><b>${x.find}</b><p>${ADDRESS}</p><table><tr><td>${dn(1)} – ${dn(4)}</td><td>12:15 – 7:00 PM</td></tr><tr><td>${dn(5)}</td><td>12:15 – 8:00 PM</td></tr><tr><td>${dn(6)}</td><td>9:15 AM – 8:00 PM</td></tr><tr><td>${dn(0)}</td><td>9:00 AM – 4:00 PM</td></tr></table><a href="https://maps.google.com/?q=${encodeURIComponent(ADDRESS)}">${x.map}</a> &nbsp;·&nbsp; <a href="${IG}">${x.msg}</a></div>`;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{go({v:"time",svc:b.dataset.s,days:null,date:null,err:null,loadErr:null});loadDays()});
+  if(m)$("#mine").onclick=()=>go({v:"done",appt:m,fresh:false,off:false});}
+async function loadDays(){const n=++seq,s=S.svc;try{const r=await call({a:"slots",s});if(n!==seq||S.v!=="time")return;S.days=r.days;S.date=S.date&&r.days[S.date]?.length?S.date:Object.keys(r.days).find(d=>r.days[d].length)}catch(e){if(n!==seq||S.v!=="time")return;S.loadErr=e;S.days={}}render()}
+function time(x){const ds=S.days;let h=`<h2>${x.day}</h2>`;
+  if(S.err)h+=`<p class="err" role="alert">${errMsg(S.err)}</p>`;
+  if(!ds)h+=`<p class="load" role="status">${x.load}</p>`;
+  else if(S.loadErr)h+=`<p class="err" role="alert">${errMsg(S.loadErr)}</p>${S.loadErr==="soon"?"":`<button class="cta" id="re">${x.retry}</button>`}<a class="cta alt" href="${IG}">${x.msg}</a>`;
+  else if(!S.date)h+=`<p class="load">${x.none}</p><a class="cta alt" href="${IG}">${x.msg}</a>`;
+  else{h+=`<div class="days">${Object.keys(ds).map(d=>`<button class="day" data-d="${d}" aria-label="${fDay(d)}" aria-pressed="${d===S.date}" ${ds[d].length?"":"disabled"}>${dt(d).toLocaleDateString(loc(),{weekday:"short"})}<b>${dt(d).getDate()}</b>${dt(d).toLocaleDateString(loc(),{month:"short"})}</button>`).join("")}</div><p><b>${fDay(S.date)}</b></p>`;
+   [[x.am,0,12],[x.pm,12,17],[x.ev,17,24]].forEach(([n,a,b])=>{const l=ds[S.date].filter(q=>+q.slice(0,2)>=a&&+q.slice(0,2)<b);if(l.length)h+=`<p class="mut">${n}</p><div class="times">${l.map(q=>`<button data-t="${q}">${fTime(q)}</button>`).join("")}</div>`})}
+  const sc=app.querySelector(".days")?.scrollLeft;app.innerHTML=h;const el=app.querySelector(".days");if(el){if(sc!=null)el.scrollLeft=sc;else{const c=el.querySelector("[aria-pressed=true]");if(c)el.scrollLeft=c.offsetLeft-el.offsetLeft-18}}
+  if($("#re"))$("#re").onclick=()=>{S.days=null;S.loadErr=null;render();loadDays()};
+  app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.date=b.dataset.d;S.err=null;history.replaceState(S,"");render();app.querySelector(`[data-d="${S.date}"]`).focus({preventScroll:true})});
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>go({v:"form",time:b.dataset.t,err:null}));}
+function form(x){app.innerHTML=`<h2>${x.who}</h2>${sum({s:S.svc,date:S.date,time:S.time})}<form novalidate><label>${x.name}<input id="n" autocomplete="name" maxlength="60" value="${esc(me.name)}"></label><label>${x.phone}<input id="p" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(me.phone)}"></label><label class="chk"><input id="pr" type="checkbox" ${me.promo?"checked":""}><span>${x.promo}</span></label><input class="hp" id="w" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="er" role="alert" hidden></p><button class="cta" id="ok">${x.go}</button></form>`;
+  const show=c=>{const e=$("#er");e.textContent=errMsg(c);e.hidden=false};
+  app.querySelector("form").onsubmit=async e=>{e.preventDefault();me={name:$("#n").value.trim(),phone:$("#p").value,promo:$("#pr").checked};
+   if(me.name.length<2){show("name");return $("#n").focus()}
+   if(!/^1?[2-9]\d{9}$/.test(me.phone.replace(/\D/g,""))){show("phone");return $("#p").focus()}
+   const b=$("#ok");b.disabled=true;b.textContent=x.going;$("#er").hidden=true;
+   try{const r=await call({a:"book",s:S.svc,date:S.date,time:S.time,...me,lang:L,website:$("#w")?.value||""});store.set("appt",JSON.stringify(r));history.replaceState({v:"home"},"");go({v:"done",appt:r,fresh:true,off:false})}
+   catch(c){if(typeof c!=="string")console.error(c);if(S.v!=="form")return;if(c==="taken"){S.err="taken";S.v="time";S.days=null;history.replaceState(S,"");render();loadDays()}else{const k=$("#ok");k.disabled=false;k.textContent=t().go;show(c)}}}}
+function done(x){if(S.off){app.innerHTML=`<h2>${x.canceled}</h2><button class="cta" id="hm">${x.again}</button>`;$("#hm").onclick=()=>go({v:"home",off:false});return}
+  const a=S.appt,z=n=>new Date(n).toISOString().replace(/[-:]|\.\d+/g,""),ti="MIDAZ Cuts - "+x.s[svc(a.s)[0]][0];
+  app.innerHTML=`<h2 ${S.fresh?'class="ok"':""}>${S.fresh?x.done:x.yours}</h2>${sum(a)}<p style="margin-bottom:20px">${ADDRESS}</p>
+  <a class="cta" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ti)}&dates=${z(a.start)}/${z(a.end)}&location=${encodeURIComponent(ADDRESS)}">${x.gcal}</a><a class="cta alt" id="ic" download="midaz-cuts.ics">${x.ics}</a><button class="cta alt" id="hm">${x.home}</button><p class="err" id="er" role="alert" hidden></p><button class="cta alt" id="cx" style="border:0;color:var(--mut);font-weight:400">${x.cancel}</button>`;
+  $("#ic").href=URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MIDAZ Cuts//EN","BEGIN:VEVENT","UID:"+a.token,"DTSTAMP:"+z(Date.now()),"DTSTART:"+z(a.start),"DTEND:"+z(a.end),"SUMMARY:"+ti,"LOCATION:"+ADDRESS.replace(/,/g,"\\,"),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+ti,"TRIGGER:-PT1H","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n")],{type:"text/calendar"}));
+  $("#hm").onclick=()=>go({v:"home"});
+  let armed=0;$("#cx").onclick=async()=>{const b=$("#cx");if(!armed){armed=1;b.textContent=x.sure;b.style.color="var(--err)";return}
+   b.disabled=true;try{await call({a:"cancel",id:a.id,token:a.token})}catch(c){if(c!=="gone"){b.disabled=false;$("#er").textContent=errMsg(c);$("#er").hidden=false;return}}
+   store.set("appt",null);go({v:"done",off:true},false)}}
+render();
+</script></body></html>

@@ -12,7 +12,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 :focus-visible{outline:2px solid #fff;outline-offset:2px}a{color:inherit}[hidden]{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;min-height:60px}
 .top button{padding:10px 12px;margin:0 -12px;color:var(--mut);min-height:44px}
-.hero{text-align:center;padding:4px 0 22px}.hero img{width:min(300px,80vw);height:auto;display:block;margin:0 auto 14px;border-radius:18px;box-shadow:0 14px 34px #000a}
+.hero{text-align:center;padding:4px 0 22px}.hero img{width:min(290px,78vw);height:auto;display:block;margin:0 auto 14px;border-radius:50%;box-shadow:0 14px 34px #000a}
 h1{font-size:30px;letter-spacing:.14em;font-weight:700}h2{font-size:25px;line-height:1.2;margin:6px 0 16px}
 .hero p,.mut{color:var(--mut);font-size:15px}
 .svc{display:flex;width:100%;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;min-height:72px}
@@ -71,7 +71,7 @@ $("#lang").onclick=()=>{if($("#rn"))rf={n:$("#rn").value,p:$("#rp").value,e:$("#
 function sum(a){const[id,p,m]=svc(a.s);return`<div class="sum"><b>${t().s[id][0]} · ${price(p)}</b><div>${fDay(a.date)}, ${fTime(a.time)} · ${m} ${t().min}</div></div>`}
 function render(){const x=t();document.documentElement.lang=L;$("#lang").textContent=x.lang;$("#back").textContent=x.back;$("#back").hidden=S.v==="home"||S.v==="done";({home,time,form,done})[S.v](x)}
 function home(x){const m=mine(), dn=i=>new Date(2026,10,1+i).toLocaleDateString(loc(),{weekday:"short"});
-  app.innerHTML=`<div class="hero"><img src="img/miguel.jpg" width="860" height="1220" alt="Miguel Díaz, barber at MIDAZ Cuts"><h1>MIDAZ CUTS</h1><p>${x.tag}</p></div>
+  app.innerHTML=`<div class="hero"><img src="img/miguel.jpg" width="820" height="820" alt="Miguel Díaz, barber at MIDAZ Cuts"><h1>MIDAZ CUTS</h1><p>${x.tag}</p></div>
   ${m?`<button class="svc mine" id="mine"><span><small>${x.yours}</small><b>${fDay(m.date)}, ${fTime(m.time)}</b></span><em>›</em></button>`:""}
   ${store.get("card")?`<a class="svc mine" href="tarjeta.html" style="text-decoration:none"><span><b>${x.rwMine}</b><small>${x.rwMineP}</small></span><em>›</em></a>`:`<section class="rwb" id="rwb"><div><b class="rt">${x.rwT}</b><p>${x.rwS}</p><form id="rf" novalidate><label>${x.fn}<input id="rn" autocomplete="name" maxlength="60" value="${esc(rf.n)}"></label><label>${x.phone}<input id="rp" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(rf.p)}"></label><label>${x.email}<input id="re" type="email" autocomplete="email" maxlength="80" value="${esc(rf.e)}"></label><label class="chk"><input id="rs" type="checkbox" ${rf.s?"checked":""}><span>${x.smsOk}</span></label><input class="hp" id="rw" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="rer" role="alert" hidden></p><button class="cta" id="rok">${x.rwGo}</button></form></div></section>`}
   <button class="sv" id="sv"><img src="img/apple-touch-icon.png" alt=""><span><b>${x.save}</b><small id="svp">${x.saveP}</small></span><em>＋</em></button>

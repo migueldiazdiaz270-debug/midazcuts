@@ -45,7 +45,7 @@ const T={
 const $=s=>document.querySelector(s),app=$("#app");
 const st={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let L=st.get("lang")||(/^es/i.test(navigator.language)?"es":"en"),C=null,view="load",err="",form={name:"",phone:"",email:"",sms:true};
+let L=st.get("lang")||(/^es/i.test(navigator.language)?"es":"en"),C=null,view="load",err="",form={name:"",phone:"",email:"",sms:false};
 const t=()=>T[L],em=c=>t().e[c]||t().e.net;
 const ref=(new URLSearchParams(location.search).get("r")||"").toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6);
 let tok=location.hash.slice(1);

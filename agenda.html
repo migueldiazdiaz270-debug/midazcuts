@@ -23,7 +23,14 @@ dialog{border:1px solid var(--line);background:var(--card);color:var(--tx);borde
 .btn{display:block;width:100%;min-height:52px;border-radius:12px;background:var(--hi);color:#000;font-weight:700;text-align:center;padding:13px;margin-top:9px;text-decoration:none}.btn.alt{background:none;border:1px solid #4b5055;color:var(--tx)}.btn.red{background:none;color:#ff9d93;font-weight:500}
 label{display:block;font-weight:600;margin-top:12px}input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:10px;border-radius:10px;border:1px solid #5b6166;background:#101213;color-scheme:dark;font-weight:400}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#101213;border-radius:12px;padding:4px;margin-top:10px}.seg button{min-height:44px;border-radius:9px}.seg [aria-pressed=true]{background:var(--hi);color:#000;font-weight:700}
-.err{color:#ff9d93!important;margin:12px 0 0!important}.msg{padding:60px 24px;text-align:center;color:var(--mut)}
+.err{color:#ff9d93!important;margin:12px 0 0!important}.seg.tabs{grid-template-columns:1fr 1fr 1fr}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}.kp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.kp b{display:block;font-size:21px}.kp span{font-size:12px;color:var(--mut);line-height:1.2;display:block}
+.chrome{background:linear-gradient(120deg,#8e9296,#f4f4f5 45%,#a9acaf 70%,#e2e3e5)!important;color:#000!important}.btn.big{min-height:64px;font-size:19px;letter-spacing:.04em}
+.lprog{background:#101213;border-radius:14px;padding:14px;margin-bottom:12px}.lprog b{font-size:34px;margin-right:8px}.lprog span{color:var(--mut)}.pbar{height:10px;background:#2b2e31;border-radius:6px;margin-top:10px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#8e9296,#f4f4f5)}
+.lrw{border-radius:12px;padding:12px;text-align:center;font-weight:700;margin-bottom:12px}.ok{color:#7fd6a2!important;font-weight:600}.warn{color:#ffd27a!important}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400}.ck input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:#e9eaec}
+.cam video{display:block;width:100%;border-radius:14px;background:#000;aspect-ratio:3/4;object-fit:cover;margin-bottom:6px}
+.lh{list-style:none;padding:0;max-height:55vh;overflow:auto;margin-bottom:8px}.lh li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}.lh span{display:block;color:var(--mut);font-size:13px}.msg{padding:60px 24px;text-align:center;color:var(--mut)}
 </style></head><body>
 <main id="app" class="msg">Cargando tu agenda…</main>
 <dialog id="dlg"></dialog>
@@ -40,7 +47,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const dt=k=>new Date(k+"T12:00:00Z"),plus=(k,n)=>{const d=dt(k);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const fmt=(k,o)=>{const s=dt(k).toLocaleDateString("es-US",{timeZone:"UTC",...o});return s[0].toUpperCase()+s.slice(1)};
 const tm=m=>(Math.floor(m/60)%12||12)+":"+String(m%60).padStart(2,"0")+(m<720?" AM":" PM"),toMin=t=>t.slice(0,2)*60+ +t.slice(3);
-const E={exists:"Ya tienes un cliente con ese número.",taken:"Ya tienes algo a esa hora.",name:"Escribe el nombre.",phone:"El teléfono debe tener 10 números.",gone:"Esa cita ya no existe.",busy:"Está ocupado. Intenta otra vez."},em=c=>E[c]||"No se pudo conectar. Intenta otra vez.";
+const E={exists:"Ya tienes un cliente con ese número.",taken:"Ya tienes algo a esa hora.",name:"Escribe el nombre.",phone:"El teléfono debe tener 10 números.",gone:"Esa cita ya no existe.",recent:"Ya tiene un corte en las últimas 3 horas.",none:"No tiene premios para canjear.",neg:"No puede quedar en menos de 0 cortes.",why:"Escribe por qué haces la corrección.",days:"Los días deben ir de menor a mayor (ej.: 14, 21, 30).",tpl:"Cada mensaje necesita al menos 10 letras.",email:"Ese email no es válido.",bad:"Revisa los datos.",busy:"Está ocupado. Intenta otra vez."},em=c=>E[c]||"No se pudo conectar. Intenta otra vez.";
 async function call(o){let r;try{r=await(await fetch(API,{method:"POST",body:JSON.stringify({...o,key})})).json()}catch{throw"net"}if(r.error)throw r.error;return r}
 async function load(){try{D=await call({a:"agenda"});bad="";day??=D.today}catch(e){bad=e}draw()}
 const list=k=>D.days[k]||[],real=k=>list(k).filter(a=>!a.b);
@@ -54,7 +61,7 @@ function todos(){const out=[],tom=plus(D.today,1);Object.keys(D.days).sort().for
 function draw(){const app=$("#app");
   if(!API||!key||bad==="key"){app.className="msg";app.innerHTML=`<img class="lg" src="img/logo.jpg" alt="MIDAZ Cuts">`+(!API?"<p>La agenda todavía no está conectada.</p>":`<form><label>Tu clave<input id="kk" type="password" autocomplete="current-password"></label><button class="btn">Entrar</button>${bad==="key"?`<p class="err" role="alert">Esa clave no es correcta.</p>`:""}</form>`);const f=app.querySelector("form");if(f)f.onsubmit=e=>{e.preventDefault();key=$("#kk").value.trim();st.set("agenda",key);load()};return}
   if(!D){app.className="msg";app.innerHTML=`<p>${em(bad)}</p><button class="btn" id="re">Intentar otra vez</button>`;$("#re").onclick=load;return}
-  app.className="";if(view)return drawClients(app);const w0=plus(day,-dt(day).getUTCDay()),l=list(day),r=real(day),h=HOURS[dt(day).getUTCDay()];
+  app.className="";if(view===2)return drawLoyal(app);if(view)return drawClients(app);const w0=plus(day,-dt(day).getUTCDay()),l=list(day),r=real(day),h=HOURS[dt(day).getUTCDay()];
   const a0=Math.floor(Math.min(h[0],...l.map(a=>a.t))/60)*60,a1=Math.ceil(Math.max(h[1],...l.map(a=>a.t+a.m))/60)*60,nowM=toMin(D.now),td=todos();let hrs="";
   for(let m=a0;m<=a1;m+=60)hrs+=`<div class="hr" style="top:${(m-a0)*PX}px">${(m/60)%12||12} ${m<720?"AM":"PM"}</div>`;
   app.innerHTML=`<header>${tabs()}<div class="bar"><img src="img/icon-192.png" width="40" height="40" alt=""><h1>${fmt(day,{month:"long"})}</h1><button id="td">Hoy</button><button id="pv" aria-label="Semana anterior">‹</button><button id="nx" aria-label="Semana siguiente">›</button></div>
@@ -69,7 +76,7 @@ function draw(){const app=$("#app");
   const de=app.querySelector("details");if(de)de.ontoggle=()=>todoOpen=de.open;$("#add").onclick=()=>addForm();}
 function detail(a){const k=day,p=a.p;dlg.innerHTML=`<h2>${esc(a.n)}</h2><p>${fmt(k,{weekday:"long",day:"numeric",month:"long"})}<br>${tm(a.t)} – ${tm(a.t+a.m)}${a.b?"":`<br>${SVC[a.s][0]} · ${SVC[a.s][1]?"$"+SVC[a.s][1]:"Gratis"}`}${p?`<br>(${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)}`:""}${p&&CL()[p]?.o?`<br><b>Nota: ${esc(CL()[p].o)}</b>`:""}</p>${p?`<a class="btn" href="tel:+1${p}">Llamar</a>${k>=D.today?`<a class="btn alt" href="${esc(sms(p,k===D.today?msgRem(a,"h"):msgDay(a,k)))}">Enviar recordatorio</a>`:`<a class="btn alt" href="${esc(sms(p,msgBack(a)))}">Invitar a volver</a>`}<button class="btn alt" id="ms">Escribirle</button>`:""}<button class="btn alt" id="cl">Cerrar</button><button class="btn red" id="dl">${a.b?"Quitar bloqueo":"Cancelar cita"}</button><p class="err" id="er" role="alert" hidden></p>`;dlg.showModal();
   if(p)$("#ms").onclick=()=>write(p,{n:a.n,l:a.l});$("#cl").onclick=()=>dlg.close();let armed=0;$("#dl").onclick=async()=>{const b=$("#dl");if(!armed){armed=1;b.textContent="Toca otra vez para confirmar";return}b.disabled=true;try{await call({a:"del",date:k,k:a.k});dlg.close();load()}catch(e){b.disabled=false;$("#er").textContent=em(e);$("#er").hidden=false}}}
-const tabs=()=>`<div class="seg tabs"><button data-v="0" aria-pressed="${!view}">Citas</button><button data-v="1" aria-pressed="${!!view}">Clientes</button></div>`,bindTabs=()=>document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=+b.dataset.v;find="";draw();scrollTo(0,0)});
+const tabs=()=>`<div class="seg tabs"><button data-v="0" aria-pressed="${view===0}">Citas</button><button data-v="1" aria-pressed="${view===1}">Clientes</button><button data-v="2" aria-pressed="${view===2}">Lealtad</button></div>`,bindTabs=()=>document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=+b.dataset.v;find="";if(view===2){LY=null;lyBad=""}draw();scrollTo(0,0)});
 const when=c=>{const v=c.v||[],n=Date.now(),next=v.filter(t=>t>n)[0],last=v.filter(t=>t<=n).pop();return next?"Próxima: "+fd(next):last?"Última: "+fd(last):"Sin visitas"};
 function drawClients(app){const all=Object.entries(CL()).sort((a,b)=>a[1].n.localeCompare(b[1].n,"es"));
   app.innerHTML=`<header>${tabs()}<div class="bar"><h1>Clientes (${all.length})</h1></div><input id="cq" type="search" placeholder="Buscar nombre o número" aria-label="Buscar cliente" value="${esc(find)}"></header>${bad?`<p class="sum err">${em(bad)}</p>`:""}<div id="clist"></div><p class="sum"><button class="btn alt" id="au">Mensajes automáticos (iPhone)</button></p><button class="fab" id="add" aria-label="Agregar cliente">+</button>`;bindTabs();
@@ -81,8 +88,8 @@ function write(p,c){const es=c.l==="es",n=c.n;let nx=null;Object.keys(D.days).so
   const m=[...(nx?[["Recordarle su cita",nx[1]===D.today?msgRem(nx[0],"h"):nx[1]===plus(D.today,1)?msgRem(nx[0],"m"):msgDay(...nx)],["Voy un poco tarde",es?`Hola ${n}, voy unos minutos tarde con tu cita. Gracias por esperar.`:`Hi ${n}, I'm running a few minutes late for your appointment. Thanks for waiting!`]]:[]),["Invitarlo a reservar",msgBack(c)],["Darle las gracias",es?`Hola ${n}, ¡gracias por venir a MIDAZ Cuts! Para tu próxima cita: ${web()}`:`Hi ${n}, thanks for coming to MIDAZ Cuts! For your next appointment: ${web()}`]];
   dlg.innerHTML=`<h2>Escribirle a ${esc(n)}</h2><p>${fp(p)}</p>${m.map(([t,x])=>`<a class="btn alt" href="${esc(sms(p,x))}">${t}</a>`).join("")}<a class="btn" href="sms:+1${p}">Escribir mi propio mensaje</a><button class="btn alt" id="cl">Cerrar</button>`;$("#cl").onclick=()=>dlg.close();if(!dlg.open)dlg.showModal()}
 function autoHelp(){const u=API+"?a=sms&k="+D.sms;dlg.innerHTML=`<h2>Mensajes automáticos</h2><p>Copia tu enlace y sigue los pasos que te dio Claude. No lo compartas.</p><input id="au1" readonly aria-label="Tu enlace" value="${esc(u)}"><button class="btn" id="cp">Copiar enlace</button><button class="btn alt" id="cl">Cerrar</button>`;dlg.showModal();$("#cl").onclick=()=>dlg.close();$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(u)}catch{$("#au1").select();document.execCommand("copy")}$("#cp").textContent="Copiado ✓"}}
-function client(p){const c=CL()[p];dlg.innerHTML=`<h2>${esc(c.n)}</h2><p>${fp(p)}<br>${when(c)}${c.o?`<br><b>Nota: ${esc(c.o)}</b>`:""}</p><a class="btn" href="tel:+1${p}">Llamar</a><button class="btn alt" id="ms">Escribirle</button><button class="btn alt" id="bk">Agendar cita</button><button class="btn alt" id="ed">Editar o poner nota</button><button class="btn alt" id="cl">Cerrar</button><button class="btn red" id="dl">Quitar de la lista</button><p class="err" id="er" role="alert" hidden></p>`;dlg.showModal();
-  $("#ms").onclick=()=>write(p,c);$("#cl").onclick=()=>dlg.close();$("#bk").onclick=()=>{dlg.close();if(day<D.today)day=D.today;addForm([p,c])};$("#ed").onclick=()=>{dlg.close();clientForm(p)};
+function client(p){const c=CL()[p];dlg.innerHTML=`<h2>${esc(c.n)}</h2><p>${fp(p)}<br>${when(c)}${c.o?`<br><b>Nota: ${esc(c.o)}</b>`:""}</p><a class="btn" href="tel:+1${p}">Llamar</a><button class="btn alt" id="ms">Escribirle</button><button class="btn alt" id="bk">Agendar cita</button><button class="btn alt" id="lt">${D.mem&&D.mem[p]?"Tarjeta de lealtad":"Hacerle tarjeta de lealtad"}</button><button class="btn alt" id="ed">Editar o poner nota</button><button class="btn alt" id="cl">Cerrar</button><button class="btn red" id="dl">Quitar de la lista</button><p class="err" id="er" role="alert" hidden></p>`;dlg.showModal();
+  $("#ms").onclick=()=>write(p,c);$("#cl").onclick=()=>dlg.close();$("#bk").onclick=()=>{dlg.close();if(day<D.today)day=D.today;addForm([p,c])};$("#ed").onclick=()=>{dlg.close();clientForm(p)};$("#lt").onclick=()=>D.mem&&D.mem[p]?openMember(D.mem[p]):memberForm({n:c.n,p});
   let armed=0;$("#dl").onclick=async()=>{const b=$("#dl");if(!armed){armed=1;b.textContent="Toca otra vez para confirmar";return}b.disabled=true;try{await call({a:"cdel",phone:p});dlg.close();load()}catch(e){b.disabled=false;$("#er").textContent=em(e);$("#er").hidden=false}}}
 function clientForm(p){const c=p?CL()[p]:{n:"",o:""};dlg.innerHTML=`<h2>${p?"Editar cliente":"Nuevo cliente"}</h2><form novalidate><label>Nombre<input id="n" maxlength="60" autocomplete="off" value="${esc(c.n)}"></label><label>Teléfono<input id="p" type="tel" autocomplete="off" value="${p||""}"></label><label>Nota (opcional)<textarea id="o" maxlength="300" placeholder="Ej.: fade bajo, #2 arriba">${esc(c.o||"")}</textarea></label><p class="err" id="er" role="alert" hidden></p><button class="btn" id="ok">Guardar</button><button type="button" class="btn alt" id="cl">Cerrar</button></form>`;dlg.showModal();
   $("#cl").onclick=()=>dlg.close();dlg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;try{await call({a:"client",name:$("#n").value,phone:$("#p").value,note:$("#o").value,old:p||""});dlg.close();load()}catch(x){b.disabled=false;$("#er").textContent=em(x);$("#er").hidden=false}}}
@@ -91,5 +98,99 @@ function addForm(pre){let block=false;const h=HOURS[dt(day).getUTCDay()],t0=day=
   dlg.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{block=!!b.dataset.b;dlg.querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#ci").hidden=block;$("#du").hidden=!block;$("#ln").textContent=block?"Motivo (opcional)":"Nombre"});
   if(pre){$("#n").value=pre[1].n;$("#p").value=pre[0]}$("#n").oninput=()=>{const m=Object.entries(CL()).filter(([,c])=>c.n===$("#n").value);if(m.length===1)$("#p").value=m[0][0]};
   $("#cl").onclick=()=>dlg.close();dlg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;const all=block&&$("#mi").value==="1440",d=$("#d").value;try{await call({a:"add",block,name:$("#n").value,phone:$("#p").value,s:$("#s").value,date:d,time:all?"00:00":$("#h").value,min:+$("#mi").value});dlg.close();day=d;view=0;load()}catch(x){b.disabled=false;$("#er").textContent=em(x);$("#er").hidden=false}}}
+// ---- MIDAZ Rewards (lealtad) ----
+let LY=null,lyBad="",lq="",cam=null;
+const LT={c:"Corte",r:"Corte gratis canjeado",w:"Ganó corte gratis",b:"Bono por referido",f:"Corrección",x:"Premio vencido",j:"Se registró",n:"Trajo un amigo",o:"Cambió mensajes",s:"Mensaje enviado",e:"Datos editados"};
+const LK={lk:"Su tarjeta",rw:"Ganó corte gratis",r0:"Recordatorio 1",r1:"Recordatorio 2",r2:"Recordatorio 3"};
+const fdt=n=>new Date(n).toLocaleString("es-US",{timeZone:"America/New_York",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const nonce=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2,12);
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const showErr=e=>{const x=$("#er");if(x){x.textContent=em(e);x.hidden=false}};
+async function loadLY(){try{LY=await call({a:"L"});lyBad=""}catch(e){lyBad=e;if(e==="key")bad="key"}if(view===2)draw()}
+function drawLoyal(app){
+  if(!LY&&!lyBad){app.innerHTML=`<header>${tabs()}</header><p class="msg">Cargando…</p>`;bindTabs();loadLY();return}
+  const k=LY?LY.k:{},g=LY?LY.cfg.goal:10;
+  app.innerHTML=`<header>${tabs()}<div class="bar"><h1>MIDAZ Rewards</h1><button id="lset" aria-label="Ajustes">⚙︎</button><button id="lre" aria-label="Actualizar">↻</button></div></header>
+  ${lyBad?`<p class="sum err">${em(lyBad)}</p>`:""}
+  <div style="padding:12px 14px 0"><button class="btn big chrome" id="scan">📷 ESCANEAR QR DEL CLIENTE</button></div>
+  ${LY?`<div class="kp">${[["Socios",k.total],["Nuevos (30 días)",k.nw],["Regresan",k.ret],["Cortes",k.cuts],["Activos",k.act],["Sin cortes aún",k.never],["Sin venir "+LY.cfg.rem[0]+"+ días",k.i14],["Sin venir "+LY.cfg.rem[1]+"+ días",k.i21],["Sin venir "+LY.cfg.rem[2]+"+ días",k.i30],["Premios listos",k.rw],["Canjeados",k.rd],["Vencidos",k.ex],["Amigos traídos",k.refs],["Bonos dados",k.refc],["Inactivos",k.ina]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join("")}</div>
+  ${LY.out.length?`<details class="todo" open><summary>Mensajes por enviar (${LY.out.length})</summary>${LY.out.map((x,i)=>`<a href="${esc(sms(x.p,x.x))}" data-lm="${i}"><b>${esc(x.n)}</b><span>${LK[x.k]} ›</span></a>`).join("")}</details>`:""}
+  <div style="padding:0 14px"><input id="lq" type="search" placeholder="Buscar nombre, número o ID" aria-label="Buscar socio" value="${esc(lq)}"></div><div id="llist"></div>
+  <p class="sum"><button class="btn alt" id="lsh">Copiar enlace para que se unan</button><button class="btn alt" id="llog">Historial de cambios</button></p>`:""}
+  <button class="fab" id="add" aria-label="Agregar socio">+</button>`;
+  bindTabs();$("#lre").onclick=()=>{LY=null;lyBad="";draw()};$("#scan").onclick=scan;$("#add").onclick=()=>memberForm();
+  if(!LY)return;$("#lset").onclick=lySettings;$("#llog").onclick=lyLog;
+  $("#lsh").onclick=async()=>{const u=web()+"tarjeta.html";try{await navigator.clipboard.writeText(u)}catch{prompt("Copia este enlace",u)}$("#lsh").textContent="Copiado ✓"};
+  app.querySelectorAll("[data-lm]").forEach(b=>b.onclick=()=>{const x=LY.out[b.dataset.lm];call({a:"Lmark",id:x.id,k:x.k}).then(loadLY).catch(()=>{})});
+  const show=()=>{const q=norm(lq.trim()),qd=q.replace(/\D/g,""),qi=q.replace(/^mz-?/,""),r=LY.members.filter(m=>!q||norm(m.n).includes(q)||qd.length>2&&m.p.includes(qd)||norm(m.id).includes(qi)).sort((a,b)=>a.n.localeCompare(b.n,"es"));
+    $("#llist").innerHTML=r.map(m=>`<button class="cli" data-mi="${m.id}"><div><b>${esc(m.n)}</b><span>MZ-${m.id} · ${fp(m.p)}</span></div><i>${m.c}/${g}${m.rw?" · 🎁":""}<br>${m.last?"Último: "+fd(m.last):"Sin cortes"}</i></button>`).join("")||`<p class="msg">${q?"No encontré a nadie.":"Todavía no hay socios. Copia el enlace de abajo y compártelo, o toca + para agregar uno."}</p>`;
+    document.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>openMember(b.dataset.mi))};
+  $("#lq").oninput=e=>{lq=e.target.value;show()};show()}
+function lyDlg(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();const c=$("#cl");if(c)c.onclick=()=>dlg.close()}
+async function openMember(id,q){lyDlg(`<p>Buscando al cliente…</p>`);
+  try{const r=await call(q?{a:"Lget",q}:{a:"Lget",id});memberView(r.m)}
+  catch(e){lyDlg(`<h2>No se encontró</h2><p class="err">${e==="gone"?"Esa tarjeta no existe o ya no sirve.":em(e)}</p><button class="btn alt" id="cl">Cerrar</button>`)}}
+function memberView(m,msg){const g=m.goal,left=g-m.c,fn=m.n.split(" ")[0];
+  lyDlg(`${msg?`<p class="ok" role="status">${msg}</p>`:""}<h2>${esc(m.n)}</h2><p>MZ-${m.id} · ${fp(m.p)}${m.e?"<br>"+esc(m.e):""}</p>
+  <div class="lprog"><b>${m.c}/${g}</b><span>${left===1?"Le falta 1 corte":"Le faltan "+left+" cortes"} para el gratis</span><div class="pbar"><i style="width:${m.c/g*100}%"></i></div></div>
+  ${m.rw?`<p class="lrw chrome">🎁 ${m.rw===1?"Tiene 1 corte GRATIS":"Tiene "+m.rw+" cortes GRATIS"}</p>`:""}
+  ${m.recent&&!msg?`<p class="warn">⚠️ Ya tiene un corte registrado: ${fdt(m.recent)}</p>`:""}
+  <p>Total de cortes: ${m.tot} · Gratis usados: ${m.rd}<br>${m.last?"Último corte: "+fdt(m.last):"Todavía sin cortes"}${m.by?`<br>Lo trajo: ${esc(m.by[1])} (MZ-${m.by[0]})`:""}${m.refs?`<br>Ha traído ${m.refs} ${m.refs===1?"amigo":"amigos"}`:""}<br>Mensajes: ${m.sms?"sí acepta":"no acepta"}</p>
+  <button class="btn big chrome" id="cut">REGISTRAR CORTE · +1</button>${m.rw?`<button class="btn" id="red">🎁 Canjear corte gratis</button>`:""}
+  <a class="btn alt" href="${esc(sms(m.p,`Hi ${fn}, here is your MIDAZ Cuts rewards card: ${m.link}`))}">Mandarle su tarjeta</a>
+  <button class="btn alt" id="his">Ver historial</button><button class="btn alt" id="fix">Corregir cortes</button><button class="btn alt" id="ed">Editar datos</button><button class="btn alt" id="cl">Cerrar</button>`);
+  $("#cut").onclick=()=>confirmCut(m);if(m.rw)$("#red").onclick=()=>confirmRed(m);$("#his").onclick=()=>memberHist(m);$("#fix").onclick=()=>fixForm(m);$("#ed").onclick=()=>editMember(m)}
+// el escaneo solo abre el perfil; el corte se suma SOLO al confirmar aquí
+function confirmCut(m,again){const n=nonce(),g=m.goal,after=m.c+1;
+  lyDlg(`<h2>${again?"¿Es otro corte distinto?":"¿Registrar corte?"}</h2><p><b>${esc(m.n)}</b> · MZ-${m.id}${again?`<br><span class="warn">Ya tiene un corte registrado en las últimas 3 horas. Sigue solo si de verdad le hiciste otro corte.</span>`:""}</p>
+  <div class="lprog"><span>Ahora</span> <b>${m.c}/${g}</b><span>→ Después</span> <b>${after>=g?"🎁":after+"/"+g}</b>${after>=g?`<p class="ok">¡Con este corte gana un corte GRATIS!</p>`:""}</div>
+  <p class="err" id="er" role="alert" hidden></p><button class="btn big chrome" id="yes">${again?"Sí, es otro corte":"Sí, le hice el corte"}</button><button class="btn alt" id="no">Cancelar</button>`);
+  $("#no").onclick=()=>memberView(m);
+  $("#yes").onclick=async()=>{const b=$("#yes");b.disabled=true;b.textContent="Guardando…";
+    try{const r=await call({a:"Lcut",id:m.id,n,force:!!again});LY=null;memberView(r.m,r.dup?"Ese corte ya estaba guardado.":r.earned?"✓ Corte registrado. 🎁 ¡Ganó un corte GRATIS!":`✓ Corte registrado. Ahora tiene ${r.m.c}/${r.m.goal}.`)}
+    catch(e){if(e==="recent"&&!again)return confirmCut(m,1);b.disabled=false;b.textContent="Intentar otra vez";showErr(e)}}}
+function confirmRed(m){const n=nonce();
+  lyDlg(`<h2>¿Canjear corte gratis?</h2><p><b>${esc(m.n)}</b> · MZ-${m.id}<br>Tiene ${m.rw} ${m.rw===1?"corte gratis":"cortes gratis"}. Se usa 1 y queda guardado en su historial.</p><p class="err" id="er" role="alert" hidden></p><button class="btn big chrome" id="yes">Sí, canjear corte gratis</button><button class="btn alt" id="no">Cancelar</button>`);
+  $("#no").onclick=()=>memberView(m);
+  $("#yes").onclick=async()=>{const b=$("#yes");b.disabled=true;try{const r=await call({a:"Lred",id:m.id,n});LY=null;memberView(r.m,r.dup?"Ese canje ya estaba guardado.":"✓ Corte gratis canjeado.")}catch(e){b.disabled=false;showErr(e)}}}
+function fixForm(m){const n=nonce();
+  lyDlg(`<h2>Corregir cortes</h2><p>${esc(m.n)} · ahora ${m.c}/${m.goal}</p><form novalidate><label>Cambio<select id="dv">${[-3,-2,-1,1,2,3].map(v=>`<option value="${v}" ${v===-1?"selected":""}>${v>0?"+":""}${v} ${Math.abs(v)===1?"corte":"cortes"}</option>`).join("")}</select></label><label>¿Por qué? (queda guardado)<input id="dw" maxlength="60" placeholder="Ej.: lo marqué dos veces"></label><p class="err" id="er" role="alert" hidden></p><button class="btn" id="ok">Guardar corrección</button><button type="button" class="btn alt" id="no">Cancelar</button></form>`);
+  $("#no").onclick=()=>memberView(m);
+  dlg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;try{const r=await call({a:"Lfix",id:m.id,delta:+$("#dv").value,why:$("#dw").value,n});LY=null;memberView(r.m,"✓ Corrección guardada.")}catch(x){b.disabled=false;showErr(x)}}}
+function editMember(m){
+  lyDlg(`<h2>Editar datos</h2><form novalidate><label>Nombre<input id="n" maxlength="60" value="${esc(m.n)}"></label><label>Teléfono<input id="p" type="tel" value="${m.p}"></label><label>Email (opcional)<input id="e" type="email" maxlength="80" value="${esc(m.e||"")}"></label><label class="ck"><input id="s" type="checkbox" ${m.sms?"checked":""}> Acepta recibir mensajes (si escribe STOP, quítalo)</label><p class="err" id="er" role="alert" hidden></p><button class="btn" id="ok">Guardar</button><button type="button" class="btn alt" id="no">Cancelar</button></form>`);
+  $("#no").onclick=()=>memberView(m);
+  dlg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;try{const r=await call({a:"Ledit",id:m.id,name:$("#n").value,phone:$("#p").value,email:$("#e").value,sms:$("#s").checked});LY=null;load();memberView(r.m,"✓ Datos guardados.")}catch(x){b.disabled=false;showErr(x)}}}
+const hline=h=>`<li><b>${LT[h[1]]||h[1]}</b>${h[1]==="f"||h[1]==="b"?` (${h[2]>0?"+":""}${h[2]})`:""}${h[1]==="o"?(h[2]?": sí":": no"):""}${h[3]?" · "+(/^[A-Z2-9]{6}$/.test(h[3])?"MZ-"+h[3]:esc(LK[h[3]]||h[3])):""}<span>${fdt(h[0])}</span></li>`;
+function memberHist(m){lyDlg(`<h2>Historial de ${esc(m.n.split(" ")[0])}</h2><ul class="lh">${m.h.slice().reverse().map(hline).join("")||"<li>Nada todavía.</li>"}</ul><button class="btn alt" id="no">Volver</button>`);$("#no").onclick=()=>memberView(m)}
+async function lyLog(){lyDlg(`<p>Cargando…</p>`);
+  try{const r=await call({a:"Llog"}),nm={};LY.members.forEach(m=>nm[m.id]=m.n);
+    lyDlg(`<h2>Historial de cambios</h2><p>Todo lo que se registra queda guardado aquí.</p><ul class="lh">${r.log.slice().reverse().map(e=>hline([e[0],e[2],e[3],e[4]]).replace("<li>",`<li>${esc(nm[e[1]]||"MZ-"+e[1])} · `)).join("")||"<li>Nada todavía.</li>"}</ul><button class="btn alt" id="cl">Cerrar</button>`)}
+  catch(e){lyDlg(`<p class="err">${em(e)}</p><button class="btn alt" id="cl">Cerrar</button>`)}}
+function memberForm(pre){pre=pre||{};
+  lyDlg(`<h2>Nuevo socio</h2><p>Se le crea su tarjeta MIDAZ Rewards con su QR.</p><form novalidate><label>Nombre y apellido<input id="n" maxlength="60" autocomplete="off" value="${esc(pre.n||"")}"></label><label>Teléfono<input id="p" type="tel" autocomplete="off" value="${pre.p||""}"></label><label>Email (opcional)<input id="e" type="email" maxlength="80" autocomplete="off"></label><label class="ck"><input id="s" type="checkbox"> El cliente aceptó recibir mensajes</label><label class="ck"><input id="sd" type="checkbox" checked> Mandarle el enlace de su tarjeta</label><p class="err" id="er" role="alert" hidden></p><button class="btn" id="ok">Crear tarjeta</button><button type="button" class="btn alt" id="cl">Cerrar</button></form>`);
+  dlg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;try{const r=await call({a:"Ladd",name:$("#n").value,phone:$("#p").value,email:$("#e").value,sms:$("#s").checked,send:$("#sd").checked});LY=null;load();memberView(r.m,"✓ Tarjeta creada.")}catch(x){b.disabled=false;showErr(x==="exists"?"lyex":x);if(x==="exists")$("#er").textContent="Ese número ya tiene tarjeta. Búscalo en la lista."}}}
+function lySettings(){const c=LY.cfg;
+  lyDlg(`<h2>Ajustes de lealtad</h2><form novalidate><div class="two"><label>Cortes para el gratis<input id="g" type="number" inputmode="numeric" min="2" max="30" value="${c.goal}"></label><label>Bono por amigo (cortes)<input id="rf" type="number" inputmode="numeric" min="0" max="5" value="${c.ref}"></label></div><label>El corte gratis vence en (días, 0 = nunca)<input id="ex" type="number" inputmode="numeric" min="0" max="730" value="${c.exp}"></label>
+  <label class="ck"><input id="on" type="checkbox" ${c.on?"checked":""}> Mandar recordatorios a los que no vuelven</label>${[0,1,2].map(i=>`<label>Recordatorio ${i+1}: a los (días)<input id="d${i}" type="number" inputmode="numeric" min="1" max="120" value="${c.rem[i]}"></label><label>Mensaje ${i+1}<textarea id="t${i}" maxlength="300">${esc(c.tpl[i])}</textarea></label>`).join("")}
+  <p>{name} pone el nombre del cliente y {link} tu enlace de reservas. Al final se agrega “Reply STOP to opt out.” Solo se manda a quien aceptó mensajes y no tiene cita pendiente.</p><p class="err" id="er" role="alert" hidden></p><button class="btn" id="ok">Guardar</button><button type="button" class="btn alt" id="cl">Cerrar</button></form>`);
+  dlg.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;
+    try{await call({a:"Lcfg",cfg:{goal:+$("#g").value,ref:+$("#rf").value,exp:+$("#ex").value,on:$("#on").checked,rem:[0,1,2].map(i=>+$("#d"+i).value),tpl:[0,1,2].map(i=>$("#t"+i).value)}});dlg.close();LY=null;draw()}catch(x){b.disabled=false;showErr(x)}}}
+// escáner: abre la cámara, lee el QR y abre el perfil (no suma nada)
+function stopCam(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
+dlg.addEventListener("close",()=>{stopCam();if(view===2&&!LY)draw()});
+const loadJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="js/jsQR.js";s.onload=ok;s.onerror=()=>no("net");document.head.appendChild(s)});
+async function scan(){lyDlg(`<h2>Escanear QR</h2><p id="ss">Abriendo la cámara…</p><div class="cam"><video id="vv" playsinline muted></video></div><button class="btn alt" id="cl">Cerrar</button>`);
+  try{await loadJsQR();cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})}
+  catch(e){const s=$("#ss");if(s){s.className="err";s.textContent="No pude abrir la cámara. Dale permiso a la cámara (en Safari: aA › Ajustes del sitio web › Cámara › Permitir) o busca al cliente por su nombre."}return}
+  if(!dlg.open||!$("#vv"))return stopCam();const v=$("#vv");v.srcObject=cam;await v.play().catch(()=>{});$("#ss").textContent="Apunta la cámara al QR de la tarjeta del cliente.";
+  const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});
+  const tick=()=>{if(!cam||!dlg.open)return;
+    if(v.readyState>=2&&v.videoWidth){const s=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*s|0;c.height=v.videoHeight*s|0;x.drawImage(v,0,0,c.width,c.height);
+      const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:"dontInvert"});
+      if(r&&r.data){const q=/^MZ1\.([0-9a-f]{24})$/.exec(r.data.trim());if(q){stopCam();if(navigator.vibrate)navigator.vibrate(80);return openMember(null,q[1])}$("#ss").textContent="Ese QR no es de una tarjeta MIDAZ Rewards."}}
+    requestAnimationFrame(tick)};
+  tick()}
+
 if(API){const tick=()=>{if(!document.hidden&&!dlg.open&&D&&!view)load()};setInterval(tick,60000);document.addEventListener("visibilitychange",tick)}API&&key?load():draw();
 </script></body></html>

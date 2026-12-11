@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIDAZ Rewards | MIDAZ Cuts</title><meta name="description" content="Your MIDAZ Cuts rewards card: 10 haircuts = 1 FREE haircut.">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0c0d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MIDAZ Rewards">
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+:root{--bg:#0b0c0d;--card:#16181a;--line:#2b2e31;--tx:#f3f4f5;--mut:#a3a8ad;--hi:#e9eaec;--ok:#7fd6a2;--err:#ff9d93;--chrome:linear-gradient(120deg,#8e9296,#f4f4f5 45%,#a9acaf 70%,#e2e3e5)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg)}
+body{font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);max-width:520px;margin:auto;padding:0 18px calc(32px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid #fff;outline-offset:2px}a{color:inherit}[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:60px}.top a,.top button{padding:10px 12px;margin:0 -12px;color:var(--mut);min-height:44px;text-decoration:none}
+h1{font-size:26px;letter-spacing:.12em;text-align:center;margin:8px 0 4px}h2{font-size:21px;margin:26px 0 10px}.mut{color:var(--mut);font-size:15px}.c{text-align:center}
+.lg{display:block;width:min(200px,56vw);border-radius:50%;margin:0 auto 6px}
+.mem{position:relative;border-radius:22px;padding:2px;background:var(--chrome);margin:14px 0 18px;box-shadow:0 18px 40px #000a}
+.mem>div{border-radius:20px;background:radial-gradient(120% 90% at 0 0,#24272a,#0b0c0d 60%);padding:20px}
+.mh{display:flex;align-items:center;gap:12px}.mh img{width:46px;height:46px;border-radius:50%}.mh b{letter-spacing:.2em;font-size:17px;display:block}.mh small{color:var(--mut);letter-spacing:.14em;font-size:12px}
+.nm{font-size:22px;font-weight:700;margin:16px 0 0;overflow-wrap:anywhere}.id{color:var(--mut);font-size:14px;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.qr{background:#fff;border-radius:14px;padding:10px;width:min(230px,64vw);margin:18px auto 6px}.qr svg{display:block;width:100%;height:auto}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 8px}.dots i{aspect-ratio:1;border-radius:50%;border:1.5px solid #4b5055;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--mut)}
+.dots i.on{background:var(--chrome);border:0;color:#0b0c0d;font-weight:700}
+.big{display:flex;justify-content:space-between;align-items:baseline}.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.rw{border-radius:14px;background:var(--chrome);color:#0b0c0d;padding:14px 16px;font-weight:700;text-align:center;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.hs{list-style:none;padding:0}.hs li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.hs li:first-child{border:0}.hs span{color:var(--mut);flex:none}
+label{display:block;font-weight:600;margin-bottom:14px}label input{display:block;width:100%;margin-top:6px;padding:14px;min-height:54px;border-radius:12px;border:1px solid #5b6166;background:#101213;font-weight:400}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px}.chk input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:#e9eaec}
+.hp{position:absolute;left:-9999px}
+.cta{display:block;width:100%;min-height:56px;border-radius:14px;background:var(--hi);color:#000;text-align:center;font-weight:700;font-size:18px;text-decoration:none;padding:15px;margin-bottom:10px}.cta[disabled]{opacity:.55}.cta.alt{background:none;color:var(--tx);border:1px solid #4b5055}
+.err{color:var(--err);margin:0 0 14px}.ok{color:var(--ok)}.load{padding:40px 0;color:var(--mut);text-align:center}
+.perks{list-style:none;padding:0;margin:14px 0 22px}.perks li{padding:9px 0 9px 30px;position:relative}.perks li:before{content:"✓";position:absolute;left:4px;color:var(--hi);font-weight:700}
+</style></head><body>
+<header class="top"><a href="./" id="hm"></a><button id="lang"></button></header>
+<main id="app"><p class="load">…</p></main>
+<script src="js/qrcode.js"></script>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwxqDEf52qCL6OW8OlUaruvbXX-IGfVY_-egXDRobV78SgH-3_PK29p0IbTChViN0067Q/exec";
+const WEB = location.href.replace(/tarjeta\.html.*$/,"").replace(/[?#].*$/,"");
+const T={
+ en:{lang:"Español",home:"‹ Book a cut",title:"MIDAZ REWARDS",sub:"10 haircuts = 1 FREE haircut",p1:"Your own membership card with a personal QR code",p2:"Every haircut counts toward a FREE one",p3:"Invite friends and earn bonus cuts",join:"Get my card",joining:"Creating your card…",name:"First and last name",phone:"Phone number",email:"Email",sms:"Text me reminders and offers from MIDAZ Cuts. Msg & data rates may apply. Reply STOP to opt out.",terms:"Your card link is also texted to your phone. We never share your info.",sent:"You already have a card!",sentP:"We'll text your card link to the phone number on file shortly. Open it on your phone to see your card.",show:"Show this QR to Miguel at every visit",cuts:"haircuts",left:n=>n===1?"1 more haircut for your FREE cut":n+" more haircuts for your FREE cut",reward:n=>n===1?"🎁 FREE HAIRCUT AVAILABLE":"🎁 "+n+" FREE HAIRCUTS AVAILABLE",rewardP:"Show this card on your next visit.",save:"Save to your phone",saveP:"iPhone: tap Share ⬆︎ in Safari, then “Add to Home Screen”. Android: tap ⋮, then “Add to Home screen”.",hist:"History",none:"No visits yet. Your first cut is on its way!",ref:"Invite friends",refP:"When a friend gets their first cut with your link, you earn 1 bonus cut.",share:"Share my link",copied:"Link copied ✓",refN:(a,b)=>`${a} friends joined · ${b} bonus cuts earned`,acct:"My info",saveB:"Save changes",saved:"Saved ✓",book:"Book my next cut",out:"Use a different card",
+  h:{c:"Haircut",r:"FREE haircut redeemed",w:"FREE haircut earned",b:"Referral bonus",f:"Adjustment",x:"Reward expired"},
+  e:{name:"Please enter your first and last name.",phone:"Please enter a 10-digit phone number.",email:"Please enter a valid email.",busy:"Too many sign-ups right now. Try again later.",gone:"This card link isn't valid anymore. Sign up again with your phone number and we'll text you your link.",net:"We couldn't connect. Check your internet and try again."}},
+ es:{lang:"English",home:"‹ Reservar",title:"MIDAZ REWARDS",sub:"10 cortes = 1 corte GRATIS",p1:"Tu tarjeta de socio con tu propio código QR",p2:"Cada corte cuenta para uno GRATIS",p3:"Invita amigos y gana cortes extra",join:"Quiero mi tarjeta",joining:"Creando tu tarjeta…",name:"Nombre y apellido",phone:"Teléfono",email:"Email",sms:"Quiero recibir recordatorios y ofertas de MIDAZ Cuts por mensaje. Responde STOP para salir.",terms:"También te mandamos el enlace de tu tarjeta por mensaje. Nunca compartimos tus datos.",sent:"¡Ya tienes tarjeta!",sentP:"En un rato te mandamos por mensaje el enlace de tu tarjeta al teléfono que tenemos. Ábrelo en tu teléfono.",show:"Enséñale este QR a Miguel en cada visita",cuts:"cortes",left:n=>n===1?"Te falta 1 corte para el GRATIS":"Te faltan "+n+" cortes para el GRATIS",reward:n=>n===1?"🎁 TIENES UN CORTE GRATIS":"🎁 TIENES "+n+" CORTES GRATIS",rewardP:"Enseña esta tarjeta en tu próxima visita.",save:"Guárdala en tu teléfono",saveP:"iPhone: en Safari toca Compartir ⬆︎ y luego “Agregar a inicio”. Android: toca ⋮ y luego “Agregar a la pantalla principal”.",hist:"Historial",none:"Todavía no hay visitas. ¡Tu primer corte viene pronto!",ref:"Invita amigos",refP:"Cuando un amigo se haga su primer corte con tu enlace, ganas 1 corte extra.",share:"Compartir mi enlace",copied:"Enlace copiado ✓",refN:(a,b)=>`${a} amigos se unieron · ${b} cortes extra ganados`,acct:"Mis datos",saveB:"Guardar cambios",saved:"Guardado ✓",book:"Reservar mi próximo corte",out:"Usar otra tarjeta",
+  h:{c:"Corte",r:"Corte GRATIS usado",w:"Corte GRATIS ganado",b:"Bono por amigo",f:"Ajuste",x:"Premio vencido"},
+  e:{name:"Escribe tu nombre y apellido.",phone:"Escribe un teléfono de 10 números.",email:"Escribe un email válido.",busy:"Hay muchos registros ahora. Intenta más tarde.",gone:"Este enlace ya no sirve. Regístrate otra vez con tu teléfono y te mandamos tu enlace.",net:"No pudimos conectar. Revisa tu internet e intenta otra vez."}}};
+const $=s=>document.querySelector(s),app=$("#app");
+const st={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let L=st.get("lang")||(/^es/i.test(navigator.language)?"es":"en"),C=null,view="load",err="",form={name:"",phone:"",email:"",sms:true};
+const t=()=>T[L],em=c=>t().e[c]||t().e.net;
+const ref=(new URLSearchParams(location.search).get("r")||"").toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,6);
+let tok=location.hash.slice(1);
+if(/^[0-9a-f]{32}$/.test(tok)){st.set("card",tok);history.replaceState(null,"",location.pathname+location.search)}else tok=st.get("card")||"";
+async function call(o){let r;try{r=await(o?fetch(API,{method:"POST",body:JSON.stringify(o)}):fetch(API+"?a=card&t="+tok)).then(x=>x.json())}catch{throw"net"}if(r.error)throw r.error;return r}
+const fd=n=>new Date(n).toLocaleDateString(L==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"});
+function render(){document.documentElement.lang=L;$("#lang").textContent=t().lang;$("#hm").textContent=t().home;({load,join,sent,card,fail})[view]()}
+$("#lang").onclick=()=>{if($("#n")){form={name:$("#n").value,phone:$("#p").value,email:$("#e").value,sms:$("#s").checked}}L=L==="en"?"es":"en";st.set("lang",L);render()};
+function load(){app.innerHTML=`<p class="load">…</p>`}
+function fail(){app.innerHTML=`<p class="err" role="alert" style="margin-top:30px">${em(err)}</p><button class="cta" id="re">OK</button>`;$("#re").onclick=()=>{if(err==="gone"){st.set("card",null);tok="";view="join"}else{view="load";get()}render()}}
+function join(){const x=t();app.innerHTML=`<img class="lg" src="img/logo.jpg" alt="MIDAZ Cuts"><h1>${x.title}</h1><p class="mut c">${x.sub}</p>
+ <ul class="perks"><li>${x.p1}</li><li>${x.p2}</li><li>${x.p3}</li></ul>
+ <form novalidate><label>${x.name}<input id="n" autocomplete="name" maxlength="60" value="${esc(form.name)}"></label><label>${x.phone}<input id="p" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(form.phone)}"></label><label>${x.email}<input id="e" type="email" autocomplete="email" maxlength="80" value="${esc(form.email)}"></label>
+ <label class="chk"><input id="s" type="checkbox" ${form.sms?"checked":""}><span>${x.sms}</span></label><input class="hp" id="w" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <p class="mut" style="margin-bottom:16px">${x.terms}</p><p class="err" id="er" role="alert" hidden></p><button class="cta" id="ok">${x.join}</button></form>`;
+ const show=c=>{$("#er").textContent=em(c);$("#er").hidden=false};
+ app.querySelector("form").onsubmit=async e=>{e.preventDefault();form={name:$("#n").value.trim(),phone:$("#p").value,email:$("#e").value.trim(),sms:$("#s").checked};
+  if(form.name.length<2)return show("name"),$("#n").focus();if(!/^1?[2-9]\d{9}$/.test(form.phone.replace(/\D/g,"")))return show("phone"),$("#p").focus();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.email))return show("email"),$("#e").focus();
+  const b=$("#ok");b.disabled=true;b.textContent=x.joining;
+  try{const r=await call({a:"join",...form,ref,website:$("#w").value});if(r.sent){view="sent";return render()}tok=r.t;st.set("card",tok);await get()}
+  catch(c){b.disabled=false;b.textContent=x.join;show(c)}}}
+function sent(){app.innerHTML=`<img class="lg" src="img/logo.jpg" alt="MIDAZ Cuts"><h2 class="c">${t().sent}</h2><p class="mut c" style="margin-bottom:20px">${t().sentP}</p><a class="cta alt" href="./">${t().home.replace("‹ ","")}</a>`}
+async function get(){try{C=await call();view="card"}catch(c){err=c;view=c==="gone"||c==="net"?"fail":"fail"}render()}
+function qr(s){const q=qrcode(0,"M");q.addData(s);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+function card(){const x=t(),c=C,left=c.goal-c.c,link=WEB+"tarjeta.html?r="+c.id;
+ app.innerHTML=`<div class="mem"><div><div class="mh"><img src="img/icon-192.png" alt=""><span><b>MIDAZ CUTS</b><small>REWARDS MEMBER</small></span></div>
+  <p class="nm">${esc(c.n)}</p><p class="id">MZ-${c.id}</p><div class="qr" role="img" aria-label="QR">${qr("MZ1."+c.q)}</div><p class="mut c">${x.show}</p>
+  <div class="dots" aria-hidden="true">${Array.from({length:c.goal},(_, i)=>`<i class="${i<c.c?"on":""}">${i<c.c?"✂":i+1}</i>`).join("")}</div>
+  <div class="big"><span class="mut">${x.cuts}</span><b>${c.c}/${c.goal}</b></div><p class="mut">${x.left(left)}</p>
+  ${c.rw?`<div class="rw" role="status">${x.reward(c.rw)}<br><small style="font-weight:500">${x.rewardP}</small></div>`:""}</div></div>
+  <a class="cta" href="./">${x.book}</a>
+  <div class="box"><b>${x.save}</b><p class="mut">${x.saveP}</p></div>
+  <h2>${x.ref}</h2><div class="box"><p class="mut">${x.refP}</p><p style="margin:8px 0">${x.refN(c.refs,c.refc)}</p><button class="cta alt" id="sh" style="margin:0">${x.share}</button></div>
+  <h2>${x.hist}</h2><div class="box">${c.h.length?`<ul class="hs">${c.h.slice().reverse().map(h=>`<li>${x.h[h[1]]}${h[1]==="b"||h[1]==="f"?` (${h[2]>0?"+":""}${h[2]})`:""}<span>${fd(h[0])}</span></li>`).join("")}</ul>`:`<p class="mut">${x.none}</p>`}</div>
+  <h2>${x.acct}</h2><form novalidate class="box"><label>${x.name}<input id="n" maxlength="60" value="${esc(c.n)}"></label><label>${x.email}<input id="e" type="email" maxlength="80" value="${esc(c.e||"")}"></label><p class="mut" style="margin-bottom:14px">${x.phone}: ${c.p}</p>
+  <label class="chk"><input id="s" type="checkbox" ${c.sms?"checked":""}><span>${x.sms}</span></label><p class="err" id="er" role="alert" hidden></p><button class="cta" id="ok" style="margin:0">${x.saveB}</button></form>
+  <button class="cta alt" id="lo" style="border:0;color:var(--mut);font-weight:400">${x.out}</button>`;
+ $("#sh").onclick=async()=>{const txt=L==="es"?"Únete a MIDAZ Rewards y gana cortes gratis en MIDAZ Cuts:":"Join MIDAZ Rewards and earn free haircuts at MIDAZ Cuts:";
+  try{if(navigator.share)return await navigator.share({title:"MIDAZ Cuts",text:txt,url:link})}catch(e){if(e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(link)}catch{prompt("",link)}$("#sh").textContent=x.copied};
+ $("#lo").onclick=()=>{st.set("card",null);tok="";C=null;view="join";render();scrollTo(0,0)};
+ app.querySelector("form").onsubmit=async e=>{e.preventDefault();const b=$("#ok");b.disabled=true;$("#er").hidden=true;
+  try{C=await call({a:"me",t:tok,name:$("#n").value,email:$("#e").value,sms:$("#s").checked});render();$("#ok").textContent=x.saved}catch(c){b.disabled=false;$("#er").textContent=em(c);$("#er").hidden=false}}}
+if(tok){view="load";render();get()}else{view="join";render()}
+</script></body></html>
